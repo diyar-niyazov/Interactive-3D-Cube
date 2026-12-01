@@ -1,15 +1,19 @@
 # Interactive 3D Cube
 
-A Java implementation of a **rotatable 3D cube rendered from scratch using Java Swing**.
-The cube is made of 3D points that are rotated every frame and then projected onto a 2D screen, where they are drawn using Java AWT Graphics.
-
-## Demo
+A wireframe cube that spins in 3D, drawn with nothing but Java Swing. There's no 3D library or OpenGL involved, just eight points, some trig and `Graphics.drawLine`.
 
 https://github.com/user-attachments/assets/0684d920-e3f0-4db1-9e80-3e6e825708c9
 
-## Build & Run
+## How it works
 
-Requires JDK 17+.
+About 60 times a second, the cube's eight corners are rotated around the X and Y axes with the standard rotation matrices. Each point is then projected onto the screen by dividing its x and y by its distance from the camera (`x / (z + d)`), which is what makes the far side of the cube look smaller. Those coordinates get scaled to pixels, and the 12 edges are drawn as lines between them.
+
+All of that lives in [`src/Panel.java`](src/Panel.java).
+
+## Run it
+
+You need JDK 17 or newer.
+
 ```bash
 git clone https://github.com/diyar-niyazov/Interactive-3D-Cube.git
 cd Interactive-3D-Cube
@@ -19,48 +23,14 @@ java -cp bin Main
 
 ## Controls
 
-### Rotation
+The cube starts out green and spinning to the right.
 
-| Key     | Action                                             |
-| ------- | -------------------------------------------------- |
-| `↑`     | Start/stop rotation around the X-axis upward       |
-| `↓`     | Start/stop rotation around the X-axis downward     |
-| `←`     | Start/stop rotation around the Y-axis to the left  |
-| `→`     | Start/stop rotation around the Y-axis to the right |
-| `Space` | Pause/resume rotation                              |
-
-### Perspective
-
-| Key | Action                        |
-| --- | ----------------------------- |
-| `W` | Move projection plane closer  |
-| `S` | Move projection plane farther |
-
-### Line Color
-
-| Key | Color      |
-| --- | ---------- |
-| `1` | Red        |
-| `2` | Orange     |
-| `3` | Yellow     |
-| `4` | Green      |
-| `5` | Blue       |
-| `6` | Magenta    |
-| `7` | Pink       |
-| `8` | Dark Gray  |
-| `9` | Light Gray |
-| `0` | White      |
-
-### Vertices
-
-| Key | Action        |
-| --- | ------------- |
-| `=` | Show vertices |
-| `-` | Hide vertices |
-
-### Speed
-
-| Key | Action       |
-| --- | ------------ |
-| ',' | -0.25x speed |
-| '.' | +0.25x speed |
+| Key | What it does |
+| --- | --- |
+| `←` `→` | Spin left or right. Press the opposite arrow to stop. |
+| `↑` `↓` | Spin up or down. Press the opposite arrow to stop. |
+| `Space` | Pause or resume |
+| `,` `.` | Slow down or speed up |
+| `W` `S` | Move the camera closer or farther away |
+| `1` to `0` | Change the line color: red, orange, yellow, green, blue, magenta, pink, dark gray, light gray, white |
+| `=` `-` | Show or hide the corner points |
